@@ -3,11 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}My community{% endblock %}</title>
-  <!-- Link your stylesheet here. -->
+  <title>{% block title %}Campus Board{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <!-- Add your shared h1 and navigation menu here. -->
-  {% block content %}{% endblock %}
+  <header>
+    <h1>Campus Board</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/login">Log In</a>
+      <a href="/logout">Log Out</a>
+      <a href="/create_message">New Message</a>
+      <a href="/create_user">Create Account</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

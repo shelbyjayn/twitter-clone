@@ -1,1 +1,17 @@
 <!-- Extend base.html and add this page’s heading and content. -->
+{% extends 'base.html' %}
+{% block title %}Home | Campus Board{% endblock %}
+{% block content %}
+<h2>Home</h2>
+<img src="/static/logo.svg" alt="Campus Board logo" width="96" height="96">
+
+{% for post in posts %}
+<article data-message-id="{{ post['id'] }}">
+  <p>{{ post['message'] }}</p>
+  <p class="author">
+    {{ post['username'] }}{% if post['age'] is not none %}, age {{ post['age'] }}{% endif %}
+  </p>
+  <time datetime="{{ post['created_at'] }}">{{ post['readable_time'] }}</time>
+</article>
+{% endfor %}
+{% endblock %}
