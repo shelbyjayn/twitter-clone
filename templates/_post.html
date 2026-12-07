@@ -1,0 +1,17 @@
+<!-- One post. index.html, profile.html, and search.html all include this. -->
+<article id="post-{{ post['id'] }}" data-message-id="{{ post['id'] }}">
+  <p class="message">{{ post['message'] }}</p>
+  <p class="meta">
+    <a class="author" href="/user/{{ post['user_id'] }}">{{ post['username'] }}</a>
+    <time datetime="{{ post['created_at'] }}">{{ post['created_at'] | readable_time }}</time>
+    {% if post['edited_at'] %}<span class="edited">(edited)</span>{% endif %}
+  </p>
+  {% if user and user['id'] == post['user_id'] %}
+  <div class="owner-actions">
+    <a href="/edit_message/{{ post['id'] }}">Edit</a>
+    <form method="post" action="/delete_message/{{ post['id'] }}">
+      <button class="link-button">Delete</button>
+    </form>
+  </div>
+  {% endif %}
+</article>

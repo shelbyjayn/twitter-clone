@@ -1,6 +1,12 @@
-<!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
-{% block title %}New Message | Campus Board{% endblock %}
+{% block title %}New Post | Class of 2029 Hub{% endblock %}
 {% block content %}
-<h2>New Message</h2>
+<h2>New Post</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form class="card-form" method="post" action="/create_message">
+  <label for="message">What's happening with the Class of 2029?</label>
+  <textarea id="message" name="message" rows="4"></textarea>
+  <button>Post</button>
+</form>
 {% endblock %}

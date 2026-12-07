@@ -3,22 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Campus Board{% endblock %}</title>
+  <title>{% block title %}Class of 2029 Hub{% endblock %}</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
-    <h1>Campus Board</h1>
+    <a class="brand" href="/">
+      <img src="/static/logo.png" alt="Class of 2029 Hub logo" width="40" height="40">
+      <h1>Class of 2029 Hub</h1>
+    </a>
     <nav>
       <a href="/">Home</a>
-      <a href="/login">Log In</a>
-      <a href="/logout">Log Out</a>
-      <a href="/create_message">New Message</a>
-      <a href="/create_user">Create Account</a>
+      <a href="/search">Search</a>
+      {% if user %}
+        <a href="/create_message">New Post</a>
+        <a href="/user/{{ user['id'] }}">My Profile</a>
+        <a href="/logout">Log Out</a>
+        <span class="signed-in">Signed in as {{ user['username'] }}</span>
+      {% else %}
+        <a href="/login">Log In</a>
+        <a href="/create_user">Create Account</a>
+      {% endif %}
     </nav>
   </header>
   <main>
     {% block content %}{% endblock %}
   </main>
+  <footer>CMC Class of 2029</footer>
 </body>
 </html>

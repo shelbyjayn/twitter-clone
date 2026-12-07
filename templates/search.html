@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Search | Class of 2029 Hub{% endblock %}
+{% block content %}
+<h2>Search</h2>
+
+<form class="search-form" method="get" action="/search">
+  <div>
+    <label for="q">Words in the post</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="dinner, final, formal">
+  </div>
+  <div>
+    <label for="author">Posted by</label>
+    <select id="author" name="author">
+      <option value="">Anyone</option>
+      {% for member in members %}
+      <option value="{{ member['username'] }}" {% if member['username'] == author %}selected{% endif %}>{{ member['username'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button>Search</button>
+</form>
+
+{% if searched %}
+  {% if posts %}
+  <p class="result-count">{{ posts | length }} {{ 'post' if posts | length == 1 else 'posts' }} found</p>
+  {% for post in posts %}
+  <div class="thread">{% include '_post.html' %}</div>
+  {% endfor %}
+  {% else %}
+  <p class="empty">No posts match your search. Try a different word or author.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

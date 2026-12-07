@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Edit Post | Class of 2029 Hub{% endblock %}
+{% block content %}
+<h2>Edit Post</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form class="card-form" method="post" action="/edit_message/{{ post['id'] }}">
+  <label for="message">Your post</label>
+  <textarea id="message" name="message" rows="4">{{ post['message'] }}</textarea>
+  <button>Save changes</button>
+</form>
+<p><a href="/">Cancel</a></p>
+{% endblock %}

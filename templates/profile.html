@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ member['username'] }} | Class of 2029 Hub{% endblock %}
+{% block content %}
+<h2>{{ member['username'] }}</h2>
+<p class="bio">{{ member['bio'] or 'No description yet.' }}</p>
+
+{% if user and user['id'] == member['id'] %}
+<form class="card-form" method="post" action="/edit_profile">
+  <label for="bio">Your description</label>
+  <textarea id="bio" name="bio" rows="3">{{ member['bio'] }}</textarea>
+  <button>Save description</button>
+</form>
+{% endif %}
+
+<h3>Recent posts</h3>
+{% for post in posts %}
+<div class="thread">{% include '_post.html' %}</div>
+{% else %}
+<p class="empty">{{ member['username'] }} hasn't posted yet.</p>
+{% endfor %}
+{% endblock %}

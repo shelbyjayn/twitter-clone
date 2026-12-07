@@ -1,17 +1,39 @@
-<!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
-{% block title %}Home | Campus Board{% endblock %}
+{% block title %}Home | Class of 2029 Hub{% endblock %}
 {% block content %}
 <h2>Home</h2>
-<img src="/static/logo.png" alt="Campus Board logo" width="96" height="96">
+{% if not user %}
+<p class="intro">Class council updates, class events, and finals study groups for the CMC Class of 2029.
+  <a href="/login">Log in</a> or <a href="/create_user">create an account</a> to post.</p>
+{% endif %}
 
 {% for post in posts %}
-<article data-message-id="{{ post['id'] }}">
-  <p>{{ post['message'] }}</p>
-  <p class="author">
-    {{ post['username'] }}{% if post['age'] is not none %}, age {{ post['age'] }}{% endif %}
-  </p>
-  <time datetime="{{ post['created_at'] }}">{{ post['readable_time'] }}</time>
-</article>
+<div class="thread">
+  {% include '_post.html' %}
+
+  {% set post_replies = replies.get(post['id'], []) %}
+  {% if post_replies or user %}
+  <section class="replies">
+    {% for reply in post_replies %}
+    <div class="reply">
+      <p class="message">{{ reply['reply'] }}</p>
+      <p class="meta">
+        <a class="author" href="/user/{{ reply['user_id'] }}">{{ reply['username'] }}</a>
+        <time datetime="{{ reply['created_at'] }}">{{ reply['created_at'] | readable_time }}</time>
+      </p>
+    </div>
+    {% endfor %}
+
+    {% if user %}
+    <form class="reply-form" method="post" action="/reply/{{ post['id'] }}">
+      <input name="reply" placeholder="Write a reply" aria-label="Reply to {{ post['username'] }}">
+      <button>Reply</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% else %}
+<p class="empty">No posts yet. Be the first!</p>
 {% endfor %}
 {% endblock %}

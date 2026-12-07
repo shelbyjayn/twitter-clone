@@ -1,6 +1,21 @@
-<!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
-{% block title %}Create Account | Campus Board{% endblock %}
+{% block title %}Create Account | Class of 2029 Hub{% endblock %}
 {% block content %}
 <h2>Create Account</h2>
+<p>Join the Class of 2029 Hub to post and reply.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form class="card-form" method="post" action="/create_user">
+  <label for="username">Username</label>
+  <input id="username" name="username" value="{{ username or '' }}" autocomplete="username">
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="new-password">
+
+  <label for="confirm">Type the password again</label>
+  <input id="confirm" name="confirm" type="password" autocomplete="new-password">
+
+  <button>Create account</button>
+</form>
+<p>Already have an account? <a href="/login">Log in</a>.</p>
 {% endblock %}

@@ -1,48 +1,272 @@
-/* Add shared styles for your message board. */
+/* Class of 2029 Hub: clean and minimal, with CMC maroon as the one accent color. */
+:root {
+  --maroon: #981a31;
+  --maroon-dark: #7a1427;
+  --maroon-light: #f8eef0;
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --border: #e6e6e6;
+  --background: #fafafa;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  max-width: 640px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 1rem;
-  background: #f6f7f9;
-  color: #222;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--maroon);
+}
+
+/* ---------- Header and menu ---------- */
+
+header {
+  border-bottom: 3px solid var(--maroon);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #ddd;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 0.75rem;
 }
 
 nav a {
-  color: #1d4ed8;
   text-decoration: none;
+  font-weight: 600;
 }
 
 nav a:hover {
   text-decoration: underline;
 }
 
-article {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 0.75rem;
+.signed-in {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
-article p {
-  margin: 0 0 0.25rem;
+h2 {
+  margin: 0 0 1rem;
+}
+
+h3 {
+  margin-top: 2rem;
+}
+
+.intro,
+.bio {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ---------- Posts and replies ---------- */
+
+.thread {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+article {
+  padding: 1rem 1.1rem 0.8rem;
+}
+
+.message {
+  margin: 0 0 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .author {
-  color: #555;
-  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-time {
-  color: #777;
+.author:hover {
+  text-decoration: underline;
+}
+
+.edited {
+  font-style: italic;
+}
+
+.owner-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
   font-size: 0.85rem;
+}
+
+.owner-actions form {
+  margin: 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--maroon);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.replies {
+  background: var(--maroon-light);
+  border-top: 1px solid var(--border);
+  padding: 0.6rem 1.1rem 0.8rem 1.6rem;
+}
+
+.reply {
+  border-left: 2px solid var(--maroon);
+  padding-left: 0.7rem;
+  margin: 0.4rem 0 0.7rem;
+}
+
+.reply-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.reply-form input {
+  flex: 1;
+  margin: 0;
+}
+
+/* ---------- Forms ---------- */
+
+.card-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  font: inherit;
+  margin-bottom: 0.9rem;
+  background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--maroon);
+  border-color: var(--maroon);
+}
+
+button {
+  background: var(--maroon);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--maroon-dark);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+
+.search-form input,
+.search-form select {
+  margin-bottom: 0;
+}
+
+@media (max-width: 520px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Messages to the visitor ---------- */
+
+.error,
+.success {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+
+.error {
+  background: #fdecec;
+  color: #8a1c1c;
+}
+
+.success {
+  background: #ecf7ee;
+  color: #1d6b32;
+}
+
+.empty,
+.result-count {
+  color: var(--muted);
 }
