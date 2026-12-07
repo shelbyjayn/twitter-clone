@@ -2,7 +2,7 @@
 
 A message board for the CMC Class of 2029. Classmates post class council updates, class events, and finals study groups, and reply to each other's posts.
 
-**Live site:** https://YOUR-APP-NAME.onrender.com
+**Live site:** https://class-of-2029-hub.onrender.com/
 
 ## Features to grade
 
