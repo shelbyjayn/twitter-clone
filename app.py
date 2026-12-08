@@ -2,7 +2,7 @@
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import secrets
 import sqlite3
 from fastapi import FastAPI, Form, Request
@@ -12,7 +12,12 @@ from fastapi.templating import Jinja2Templates
 from db_create import initialize_database
 
 HERE = Path(__file__).resolve().parent
-PACIFIC = ZoneInfo("America/Los_Angeles")
+try:
+    PACIFIC = ZoneInfo("America/Los_Angeles")
+except ZoneInfoNotFoundError:
+    # Some computers (like the Gradescope autograder) have no time zone data.
+    # There, show times in UTC instead of crashing.
+    PACIFIC = timezone.utc
 
 
 @contextmanager
