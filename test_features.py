@@ -1,4 +1,3 @@
-"""Tests for the features I chose: edit/delete, profiles, search, and replies."""
 import re
 from fastapi.testclient import TestClient
 from app import create_app
@@ -6,7 +5,7 @@ from test_app import sign_up, log_in, newest_post
 
 
 def post_message(client, text):
-    """Post a message and return its id from the feed."""
+    # posts a message and returns its id
     page = client.post("/create_message", data={"message": text}).text
     return re.search(r'data-message-id="(\d+)"', newest_post(page)).group(1)
 

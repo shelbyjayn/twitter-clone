@@ -1,4 +1,4 @@
-"""Class of 2029 Hub: a message board for the CMC Class of 2029."""
+"""Server setup is supplied. Add your routes inside create_app."""
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,8 +15,7 @@ HERE = Path(__file__).resolve().parent
 try:
     PACIFIC = ZoneInfo("America/Los_Angeles")
 except ZoneInfoNotFoundError:
-    # Some computers (like the Gradescope autograder) have no time zone data.
-    # There, show times in UTC instead of crashing.
+    # gradescope doesn't have time zone data, so use UTC there
     PACIFIC = timezone.utc
 
 
@@ -33,7 +32,7 @@ def connect(request):
 
 
 def readable_time(timestamp):
-    """Turn a SQLite UTC timestamp into Pacific time, like 'December 07, 2026 at 02:16 PM'."""
+    # sqlite saves times in UTC, show them in pacific time
     when = datetime.fromisoformat(timestamp).replace(tzinfo=timezone.utc)
     return when.astimezone(PACIFIC).strftime("%B %d, %Y at %I:%M %p")
 
@@ -50,15 +49,12 @@ def create_app(database_path="social.db"):
     app.state.database_path = Path(database_path).resolve()
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
-    # Lets templates write {{ post['created_at'] | readable_time }}
     templates.env.filters["readable_time"] = readable_time
 
-    # Maps each login token (stored in the visitor's "session" cookie) to a username.
-    # It lives inside create_app, so every test app starts with no one logged in.
-    sessions = {}
+    sessions = {}  # token -> username
 
     def current_user(request):
-        """Return the signed-in member's row (id, username, bio), or None for a visitor."""
+        # returns the logged in user, or None if logged out
         username = sessions.get(request.cookies.get("session"))
         if username is None:
             return None
@@ -68,7 +64,7 @@ def create_app(database_path="social.db"):
                 (username,)).fetchone()
 
     def page(request, name, status_code=200, **context):
-        """Render a template. Every page gets `user`, so the menu knows who is signed in."""
+        # every page gets user so the menu knows who is logged in
         context["user"] = current_user(request)
         return templates.TemplateResponse(
             request=request, name=name, context=context, status_code=status_code)
@@ -77,7 +73,7 @@ def create_app(database_path="social.db"):
         return page(request, "error.html", status_code=status_code, error=error)
 
     def check_owner(request, user, message_id):
-        """Return an error page unless the signed-in member wrote this post."""
+        # returns an error page if the user didn't write this post
         if user is None:
             return error_page(request, 403, "Log in to change your posts.")
         with connect(request) as db:
@@ -92,8 +88,6 @@ def create_app(database_path="social.db"):
     @app.get("/health")
     def health():
         return {"status": "ready"}
-
-    # ---------- Home feed ----------
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request):
@@ -113,14 +107,12 @@ def create_app(database_path="social.db"):
                 ORDER BY replies.created_at, replies.id
             """).fetchall()
 
-        # Group the replies by the post they answer: {message_id: [reply, reply, ...]}
+        # group replies by message id
         replies = {}
         for reply in reply_rows:
             replies.setdefault(reply["message_id"], []).append(reply)
 
         return page(request, "index.html", posts=posts, replies=replies)
-
-    # ---------- Accounts ----------
 
     @app.get("/create_user", response_class=HTMLResponse)
     def signup_page(request: Request):
@@ -181,8 +173,6 @@ def create_app(database_path="social.db"):
         response.delete_cookie("session")
         return response
 
-    # ---------- Posting ----------
-
     @app.get("/create_message", response_class=HTMLResponse)
     def create_message_page(request: Request):
         if current_user(request) is None:
@@ -202,8 +192,6 @@ def create_app(database_path="social.db"):
             db.execute("INSERT INTO messages (sender_id, message) VALUES (?, ?)",
                        (user["id"], message))
         return RedirectResponse("/", status_code=303)
-
-    # ---------- Feature: edit and delete posts ----------
 
     @app.get("/edit_message/{message_id}", response_class=HTMLResponse)
     def edit_message_page(request: Request, message_id: int):
@@ -246,8 +234,6 @@ def create_app(database_path="social.db"):
                        (message_id, user["id"]))
         return RedirectResponse("/", status_code=303)
 
-    # ---------- Feature: profiles ----------
-
     @app.get("/user/{user_id}", response_class=HTMLResponse)
     def profile(request: Request, user_id: int):
         with connect(request) as db:
@@ -273,12 +259,10 @@ def create_app(database_path="social.db"):
         if user is None:
             return error_page(request, 403, "Log in to edit your profile.")
 
-        # Only the signed-in member's own row is updated, so no one can edit another profile.
+        # only updates the logged in user's bio
         with connect(request) as db:
             db.execute("UPDATE users SET bio = ? WHERE id = ?", (bio.strip(), user["id"]))
         return RedirectResponse(f"/user/{user['id']}", status_code=303)
-
-    # ---------- Feature: search ----------
 
     @app.get("/search", response_class=HTMLResponse)
     def search(request: Request, q: str = "", author: str = ""):
@@ -288,7 +272,7 @@ def create_app(database_path="social.db"):
         with connect(request) as db:
             members = db.execute("SELECT username FROM users ORDER BY username").fetchall()
             if searched:
-                # When no author is picked, author is '' and every author matches.
+                # if no author is picked, author is '' so everyone matches
                 posts = db.execute("""
                     SELECT messages.id, messages.message, messages.created_at,
                            messages.edited_at, users.id AS user_id, users.username
@@ -301,8 +285,6 @@ def create_app(database_path="social.db"):
 
         return page(request, "search.html", q=q, author=author,
                     members=members, posts=posts, searched=searched)
-
-    # ---------- Extra credit: replies ----------
 
     @app.post("/reply/{message_id}", response_class=HTMLResponse)
     def add_reply(request: Request, message_id: int, reply: str = Form("")):

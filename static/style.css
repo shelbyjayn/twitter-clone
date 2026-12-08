@@ -1,4 +1,4 @@
-/* Class of 2029 Hub: clean and minimal, with CMC maroon as the one accent color. */
+/* Add shared styles for your message board. */
 :root {
   --maroon: #981a31;
   --maroon-dark: #7a1427;
@@ -27,8 +27,6 @@ body {
 a {
   color: var(--maroon);
 }
-
-/* ---------- Header and menu ---------- */
 
 header {
   border-bottom: 3px solid var(--maroon);
@@ -91,8 +89,6 @@ footer {
   font-size: 0.8rem;
   text-align: center;
 }
-
-/* ---------- Posts and replies ---------- */
 
 .thread {
   background: var(--card);
@@ -178,8 +174,6 @@ article {
   margin: 0;
 }
 
-/* ---------- Forms ---------- */
-
 .card-form {
   background: var(--card);
   border: 1px solid var(--border);
@@ -247,8 +241,6 @@ button:hover {
     grid-template-columns: 1fr;
   }
 }
-
-/* ---------- Messages to the visitor ---------- */
 
 .error,
 .success {
